@@ -5,6 +5,7 @@ import Script from "next/script";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import BackToTop from "@/components/BackToTop";
+import PageLoader from "@/components/PageLoader";
 import { getAbsoluteUrl, siteConfig } from "@/lib/utils";
 
 import "../styles/globals.css";
@@ -14,13 +15,15 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
+  preload: true,
 });
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-heading",
   display: "swap",
+  preload: true,
 });
 
 const gaId = process.env.NEXT_PUBLIC_GA4_ID ?? "";
@@ -67,11 +70,9 @@ export const metadata: Metadata = {
     images: [getAbsoluteUrl("/images/og-default.png")],
   },
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: "/favicon.ico",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
   },
 };
 
@@ -83,14 +84,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${poppins.variable} min-h-screen bg-white font-body text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100`}
+        className={`${inter.variable} ${poppins.variable} min-h-screen bg-[var(--bg-primary)] font-body text-[var(--text-primary)] antialiased`}
       >
         <Script id="theme-init" strategy="beforeInteractive">{`
           (function () {
             try {
               var stored = localStorage.getItem('theme');
-              var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              var useDark = stored ? stored === 'dark' : prefersDark;
+              var useDark = stored === 'dark';
               if (useDark) {
                 document.documentElement.classList.add('dark');
               } else {
@@ -101,6 +101,8 @@ export default function RootLayout({
             }
           })();
         `}</Script>
+
+        <PageLoader />
 
         <a
           href="#main"
