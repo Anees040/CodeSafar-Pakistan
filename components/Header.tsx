@@ -7,12 +7,11 @@ import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
 import { siteConfig } from "@/lib/utils";
-import AnnouncementBar from "@/components/AnnouncementBar";
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/blog", label: "Blog" },
-  { href: "/category/web-development", label: "Categories" },
+  { href: "/categories", label: "Categories" },
   { href: "/start-here", label: "Start Here" },
   { href: "/about", label: "About" },
 ];
@@ -26,14 +25,9 @@ export default function Header() {
 
   useEffect(() => {
     setIsMounted(true);
-    const root = document.documentElement;
-    const storedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-    const shouldUseDark = storedTheme ? storedTheme === "dark" : prefersDark;
-
-    root.classList.toggle("dark", shouldUseDark);
+    const stored = localStorage.getItem("theme");
+    const shouldUseDark = stored === "dark";
+    document.documentElement.classList.toggle("dark", shouldUseDark);
     setIsDarkMode(shouldUseDark);
   }, []);
 
@@ -60,26 +54,18 @@ export default function Header() {
   };
 
   const isActiveRoute = (href: string): boolean => {
-    if (href === "/") {
-      return pathname === "/";
-    }
-
-    if (href.startsWith("/category")) {
-      return pathname.startsWith("/category");
-    }
-
+    if (href === "/") return pathname === "/";
+    if (href === "/categories") return pathname.startsWith("/categor");
     return pathname.startsWith(href);
   };
 
   return (
     <>
-      <AnnouncementBar />
-
       <header
         className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
           hasScrolled
-            ? "border-brand-500/10 bg-white/95 shadow-sm shadow-brand-500/5 dark:border-brand-500/20 dark:bg-ink-950/90"
-            : "border-transparent bg-white/80 dark:bg-ink-950/80"
+            ? "border-[var(--border-light)] bg-[var(--bg-card)]/95 shadow-sm"
+            : "border-transparent bg-[var(--bg-card)]/80"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
@@ -92,7 +78,7 @@ export default function Header() {
               <span className="text-brand-600 dark:text-brand-400">
                 CodeSafar
               </span>
-              <span className="text-ink-400 dark:text-ink-500 font-normal ml-1 hidden sm:inline">
+              <span className="text-[var(--text-subtle)] font-normal ml-1 hidden sm:inline">
                 Pakistan
               </span>
             </span>
@@ -104,10 +90,11 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={true}
                 className={`relative px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-200 rounded-lg ${
                   isActiveRoute(link.href)
                     ? "text-brand-600 dark:text-brand-400"
-                    : "text-ink-500 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {link.label}
@@ -120,19 +107,24 @@ export default function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden items-center gap-3 md:flex">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-              title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 transition-all duration-200 hover:border-brand-400 hover:text-brand-500 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300 dark:hover:border-brand-400 dark:hover:text-brand-400"
-            >
-              {isMounted && isDarkMode ? (
-                <Sun className="h-4 w-4 transition-transform duration-300" />
-              ) : (
-                <Moon className="h-4 w-4 transition-transform duration-300" />
-              )}
-            </button>
+            {/* Theme toggle — render placeholder until mounted to avoid hydration mismatch */}
+            {!isMounted ? (
+              <div className="h-9 w-9 rounded-full border border-[var(--border-light)] bg-[var(--bg-card)]" />
+            ) : (
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+                title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-muted)] transition-all duration-200 hover:border-brand-400 hover:text-brand-500 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              >
+                {isDarkMode ? (
+                  <Sun className="h-4 w-4" />
+                ) : (
+                  <Moon className="h-4 w-4" />
+                )}
+              </button>
+            )}
 
             <Link
               href="/contact"
@@ -144,24 +136,26 @@ export default function Header() {
 
           {/* Mobile Actions */}
           <div className="flex items-center gap-2 md:hidden">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle dark mode"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300"
-            >
-              {isMounted && isDarkMode ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </button>
+            {isMounted && (
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Toggle dark mode"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-muted)]"
+              >
+                {isDarkMode ? (
+                  <Sun className="h-4 w-4" />
+                ) : (
+                  <Moon className="h-4 w-4" />
+                )}
+              </button>
+            )}
 
             <button
               type="button"
               onClick={() => setIsMenuOpen(true)}
               aria-label="Open menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-muted)]"
             >
               <Menu className="h-5 w-5" />
             </button>
