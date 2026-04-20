@@ -32,7 +32,7 @@ export default function BlogCard({ post }: BlogCardProps) {
   const IconComponent = categoryIcons[post.category] || Code2;
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-xl hover:shadow-brand-500/10 dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-500/30 dark:hover:shadow-brand-500/5 cursor-pointer">
+    <article className="group overflow-hidden rounded-2xl border border-[var(--border-light)] bg-[var(--bg-card)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-xl hover:shadow-brand-500/10 cursor-pointer">
       <Link href={`/blog/${post.slug}`} aria-label={post.title}>
         {post.featuredImage ? (
           <div className="relative overflow-hidden">
@@ -88,16 +88,16 @@ export default function BlogCard({ post }: BlogCardProps) {
 
         <div className="space-y-2">
           <Link href={`/blog/${post.slug}`}>
-            <h3 className="line-clamp-2 font-heading text-lg font-semibold text-ink-900 transition-colors duration-200 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">
+            <h3 className="line-clamp-2 font-heading text-lg font-semibold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-brand-600 dark:group-hover:text-brand-400">
               {post.title}
             </h3>
           </Link>
-          <p className="line-clamp-3 text-sm text-ink-500 dark:text-ink-400">
+          <p className="line-clamp-3 text-sm text-[var(--text-muted)]">
             {post.excerpt}
           </p>
         </div>
 
-        <div className="flex items-center justify-between border-t border-ink-100 pt-3 text-xs text-ink-400 dark:border-ink-800">
+        <div className="flex items-center justify-between border-t border-[var(--border-light)] pt-3 text-xs text-[var(--text-subtle)]">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1">
               <Clock3 className="h-3.5 w-3.5" />
