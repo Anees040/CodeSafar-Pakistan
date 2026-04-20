@@ -1,47 +1,142 @@
-import type { Metadata } from "next";
+"use client";
 
-import { Mail, MessageSquare, Send } from "lucide-react";
-import { getAbsoluteUrl, siteConfig } from "@/lib/utils";
+import { useState } from "react";
+import Link from "next/link";
+import { Send, CheckCircle, AlertCircle, MapPin, Clock, Mail } from "lucide-react";
 
-const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "your_formspree_id";
+type FormState = "idle" | "submitting" | "success" | "error";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch for mentorship, collaboration, or workshop opportunities.",
-  alternates: {
-    canonical: getAbsoluteUrl("/contact"),
-  },
-  openGraph: {
-    title: `Contact | ${siteConfig.name}`,
-    description:
-      "Get in touch for mentorship, collaboration, or workshop opportunities.",
-    url: getAbsoluteUrl("/contact"),
-    type: "website",
-    images: [
-      {
-        url: getAbsoluteUrl("/images/og-default.png"),
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} contact page`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Contact | ${siteConfig.name}`,
-    description:
-      "Get in touch for mentorship, collaboration, or workshop opportunities.",
-    images: [getAbsoluteUrl("/images/og-default.png")],
-  },
-};
+interface FormErrors {
+  name?: string;
+  email?: string;
+  subject?: string;
+  message?: string;
+}
+
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "";
 
 export default function ContactPage() {
+  const [state, setState] = useState<FormState>("idle");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [shaking, setShaking] = useState(false);
+
+  const validate = (): FormErrors => {
+    const e: FormErrors = {};
+    if (!formData.name.trim()) e.name = "Name is required";
+    if (!formData.email.trim()) e.email = "Email is required";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+      e.email = "Enter a valid email address";
+    if (!formData.subject.trim()) e.subject = "Subject is required";
+    if (!formData.message.trim()) e.message = "Message is required";
+    else if (formData.message.trim().length < 20)
+      e.message = "Message must be at least 20 characters";
+    return e;
+  };
+
+  const handleBlur = (field: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors(validate());
+  };
+
+  const handleChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (touched[field]) {
+      setErrors(validate());
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    setErrors(validationErrors);
+    setTouched({ name: true, email: true, subject: true, message: true });
+
+    if (Object.keys(validationErrors).length > 0) {
+      setShaking(true);
+      setTimeout(() => setShaking(false), 500);
+      return;
+    }
+
+    setState("submitting");
+
+    if (!FORMSPREE_ID || FORMSPREE_ID === "your_form_id_here") {
+      const subject = encodeURIComponent(formData.subject);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      );
+      window.open(
+        `mailto:sp23-bse-030@isbstudent.comsats.edu.pk?subject=${subject}&body=${body}`
+      );
+      setState("success");
+      return;
+    }
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setState("success");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setTouched({});
+      } else {
+        setState("error");
+      }
+    } catch {
+      setState("error");
+    }
+  };
+
+  if (state === "success") {
+    return (
+      <div className="flex min-h-[70vh] items-center justify-center px-6">
+        <div className="mx-auto max-w-md text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
+            <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
+          </div>
+          <h1 className="mt-6 font-heading text-3xl font-bold text-[var(--text-primary)]">
+            Message Sent! 🎉
+          </h1>
+          <p className="mt-3 text-[var(--text-muted)]">
+            Thank you for reaching out. I&apos;ll get back to you within 48
+            hours, InshAllah.
+          </p>
+          <button
+            type="button"
+            onClick={() => setState("idle")}
+            className="mt-8 inline-flex items-center rounded-full bg-gradient-to-r from-brand-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:scale-[1.03] hover:shadow-lg hover:shadow-brand-500/25"
+          >
+            Send Another Message
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const inputClass = (field: keyof FormErrors) =>
+    `w-full rounded-xl border px-4 py-3 text-base outline-none transition-all duration-200 bg-[var(--bg-card)] text-[var(--text-primary)] placeholder:text-[var(--text-subtle)] ${
+      touched[field] && errors[field]
+        ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
+        : "border-[var(--border-light)] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+    }`;
+
   return (
     <>
-      {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden bg-ink-950 py-16 md:py-24">
-        <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-brand-500/10 blur-3xl" />
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-ink-950 py-16 md:py-20 dark:bg-ink-950">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -50,104 +145,187 @@ export default function ContactPage() {
             backgroundSize: "50px 50px",
           }}
         />
+        <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-brand-500/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-500 text-white shadow-lg shadow-brand-500/20">
-            <MessageSquare className="h-8 w-8" />
-          </div>
-          <h1 className="mt-6 font-heading text-4xl font-bold text-white md:text-5xl">
+          <h1 className="font-heading text-4xl font-bold text-white md:text-5xl">
             Get in Touch
           </h1>
           <p className="mt-4 text-lg text-ink-400">
-            Have a question or collaboration idea? Send a message and I will reply
-            within 48 hours.
+            Have a question, feedback, or collaboration idea? I&apos;d love to
+            hear from you.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-2xl px-6 py-16">
-        <div className="rounded-2xl border border-ink-200 bg-white p-8 shadow-sm dark:border-ink-800 dark:bg-ink-900">
+      <div className="mx-auto max-w-5xl px-6 py-16">
+        {/* Note */}
+        <p className="mb-8 rounded-xl border border-brand-200 bg-brand-50 px-5 py-3 text-sm text-brand-700 dark:border-brand-800 dark:bg-brand-950/30 dark:text-brand-300">
+          📝 You can also reach me on LinkedIn or via the discussion section of any article.
+        </p>
+
+        <div className="grid gap-10 lg:grid-cols-[2fr_3fr]">
+          {/* Left — Contact Info */}
+          <div className="space-y-6">
+            <h2 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
+              Let&apos;s Connect
+            </h2>
+            <p className="text-[var(--text-muted)]">
+              Whether you have a question about coding, want to collaborate on a
+              project, or just want to say hi — my inbox is always open.
+            </p>
+
+            <div className="space-y-4 pt-2">
+              <div className="flex items-center gap-3 text-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-950/30">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-medium text-[var(--text-primary)]">Email</p>
+                  <p className="text-[var(--text-muted)]">sp23-bse-030@isbstudent.comsats.edu.pk</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 text-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-950/30">
+                  <MapPin className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-medium text-[var(--text-primary)]">Location</p>
+                  <p className="text-[var(--text-muted)]">Islamabad, Pakistan</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 text-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-950/30">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-medium text-[var(--text-primary)]">Response Time</p>
+                  <p className="text-[var(--text-muted)]">Within 48 hours</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-700 dark:border-brand-800 dark:bg-brand-950/20 dark:text-brand-300">
+              ✨ Currently open to collaboration and feedback
+            </div>
+          </div>
+
+          {/* Right — Form */}
           <form
-            action={`https://formspree.io/f/${formspreeId}`}
-            method="POST"
-            className="space-y-6"
+            onSubmit={handleSubmit}
+            noValidate
+            className={`space-y-5 rounded-2xl border border-[var(--border-light)] bg-[var(--bg-card)] p-6 shadow-sm md:p-8 ${
+              shaking ? "animate-[shake_0.4s_ease-in-out]" : ""
+            }`}
           >
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-2 block text-sm font-medium text-ink-700 dark:text-ink-300"
-              >
-                Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                className="h-12 w-full rounded-xl border border-ink-200 bg-white px-4 text-base text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-100"
-              />
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
+                  Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => handleChange("name", e.target.value)}
+                  onBlur={() => handleBlur("name")}
+                  className={inputClass("name")}
+                  placeholder="Your name"
+                />
+                {touched.name && errors.name && (
+                  <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleChange("email", e.target.value)}
+                  onBlur={() => handleBlur("email")}
+                  className={inputClass("email")}
+                  placeholder="you@example.com"
+                />
+                {touched.email && errors.email && (
+                  <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+                )}
+              </div>
             </div>
 
             <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-medium text-ink-700 dark:text-ink-300"
-              >
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                className="h-12 w-full rounded-xl border border-ink-200 bg-white px-4 text-base text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-100"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="subject"
-                className="mb-2 block text-sm font-medium text-ink-700 dark:text-ink-300"
-              >
+              <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
                 Subject
               </label>
               <input
                 id="subject"
-                name="subject"
                 type="text"
-                required
-                className="h-12 w-full rounded-xl border border-ink-200 bg-white px-4 text-base text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-100"
+                value={formData.subject}
+                onChange={(e) => handleChange("subject", e.target.value)}
+                onBlur={() => handleBlur("subject")}
+                className={inputClass("subject")}
+                placeholder="What's this about?"
               />
+              {touched.subject && errors.subject && (
+                <p className="mt-1 text-xs text-red-500">{errors.subject}</p>
+              )}
             </div>
 
             <div>
-              <label
-                htmlFor="message"
-                className="mb-2 block text-sm font-medium text-ink-700 dark:text-ink-300"
-              >
+              <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
                 Message
               </label>
               <textarea
                 id="message"
-                name="message"
-                required
+                value={formData.message}
+                onChange={(e) => handleChange("message", e.target.value)}
+                onBlur={() => handleBlur("message")}
                 rows={6}
-                className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-base text-ink-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-100"
+                className={`${inputClass("message")} resize-none`}
+                placeholder="Your message (min. 20 characters)"
               />
+              {touched.message && errors.message && (
+                <p className="mt-1 text-xs text-red-500">{errors.message}</p>
+              )}
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:from-brand-600 hover:to-indigo-600 hover:scale-[1.03] hover:shadow-lg hover:shadow-brand-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              disabled={state === "submitting"}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:from-brand-700 hover:to-indigo-700 hover:scale-[1.02] hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             >
-              <Send className="h-4 w-4" />
-              Send Message
+              {state === "submitting" ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" />
+                  Send Message
+                </>
+              )}
             </button>
-          </form>
 
-          <p className="mt-5 text-sm text-ink-500 dark:text-ink-400">
-            Response time: usually within 48 hours.
-          </p>
+            {state === "error" && (
+              <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300">
+                <AlertCircle className="h-4 w-4 flex-shrink-0" />
+                Something went wrong. Please try again or{" "}
+                <a
+                  href="mailto:sp23-bse-030@isbstudent.comsats.edu.pk"
+                  className="underline font-medium"
+                >
+                  email directly
+                </a>
+                .
+              </div>
+            )}
+          </form>
         </div>
       </div>
     </>
