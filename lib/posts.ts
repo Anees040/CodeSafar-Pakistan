@@ -24,19 +24,21 @@ function getPostFiles(): string[] {
 }
 
 function extractHeadings(content: string): TocHeading[] {
+  const seen = new Set<string>();
+
   return content
     .split("\n")
-    .filter((line) => /^(##|###)\s+/.test(line.trim()))
+    .filter((line) => /^##\s+/.test(line.trim()) && !/^###/.test(line.trim()))
     .map((line) => {
-      const normalized = line.trim();
-      const level = normalized.startsWith("###") ? 3 : 2;
-      const text = normalized.replace(/^###?\s+/, "").trim();
+      const text = line.trim().replace(/^##\s+/, "").trim();
+      const id = slugify(text);
 
-      return {
-        id: slugify(text),
-        text,
-        level,
-      };
+      return { id, text, level: 2 as const };
+    })
+    .filter((heading) => {
+      if (seen.has(heading.id)) return false;
+      seen.add(heading.id);
+      return true;
     });
 }
 
@@ -97,13 +99,20 @@ function createPostFromFile(fileName: string): Post {
   };
 }
 
+/* Module-level cache to avoid re-parsing MDX files on every call */
+let postsCache: Post[] | null = null;
+
 export function getAllPosts(): Post[] {
-  return getPostFiles()
+  if (postsCache) return postsCache;
+
+  postsCache = getPostFiles()
     .map(createPostFromFile)
     .sort(
       (a, b) =>
         new Date(b.date).getTime() - new Date(a.date).getTime(),
     );
+
+  return postsCache;
 }
 
 export function getPostBySlug(slug: string): Post | null {
