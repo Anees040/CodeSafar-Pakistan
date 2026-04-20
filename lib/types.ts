@@ -30,7 +30,7 @@ export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
 export interface TocHeading {
   id: string;
   text: string;
-  level: 2 | 3;
+  level: 2;
 }
 
 export interface PostFrontmatter {
