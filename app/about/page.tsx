@@ -100,7 +100,7 @@ export default function AboutPage() {
   return (
     <>
       {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden bg-ink-950 py-20 md:py-28">
+      <section className="relative overflow-hidden py-20 md:py-28 hero-light dark:!bg-ink-950">
         <div className="pointer-events-none absolute -top-20 right-0 h-[500px] w-[500px] rounded-full bg-brand-500/10 blur-3xl" />
         <div
           className="pointer-events-none absolute inset-0"
@@ -118,7 +118,7 @@ export default function AboutPage() {
           </div>
 
           <h1 className="mt-8 font-heading text-4xl font-bold md:text-5xl">
-            <span className="text-white">Hi, I&apos;m Muhammad Anees </span>
+            <span className="text-[var(--text-primary)]">Hi, I&apos;m Muhammad Anees </span>
             <span className="inline-block animate-float" style={{ animationDuration: "2s" }}>👋</span>
           </h1>
 
@@ -128,11 +128,11 @@ export default function AboutPage() {
             </span>
           </p>
 
-          <p className="mt-2 text-sm text-ink-500">
+          <p className="mt-2 text-sm text-[var(--text-subtle)]">
             📍 Pakistan
           </p>
 
-          <p className="mx-auto mt-6 max-w-2xl text-ink-400 leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-[var(--text-muted)] leading-relaxed">
             I built this blog for Pakistani students who want practical direction,
             not random motivation. You will find honest roadmaps, beginner-friendly
             tutorials, and freelancing advice that fits our local realities.
