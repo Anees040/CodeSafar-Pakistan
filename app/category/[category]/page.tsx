@@ -8,6 +8,7 @@ import { getCategorySlugs, getPostsByCategory } from "@/lib/posts";
 import { getAbsoluteUrl, getCategoryMeta, isCategorySlug, siteConfig } from "@/lib/utils";
 
 export const dynamicParams = false;
+export const dynamic = "force-static";
 
 interface CategoryPageProps {
   params: {
@@ -73,7 +74,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-ink-950 py-16">
+      <section className="relative overflow-hidden py-16 hero-light dark:!bg-ink-950">
         <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-brand-500/10 blur-3xl" />
         <div
           className="pointer-events-none absolute inset-0"
@@ -88,13 +89,13 @@ export default function CategoryPage({ params }: CategoryPageProps) {
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-400">
             Category
           </p>
-          <h1 className="mt-3 font-heading text-4xl font-bold text-white md:text-5xl">
+          <h1 className="mt-3 font-heading text-4xl font-bold text-[var(--text-primary)] dark:text-white md:text-5xl">
             {categoryMeta.name}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-400">
+          <p className="mt-4 max-w-2xl text-lg text-[var(--text-muted)]">
             {categoryMeta.description}
           </p>
-          <p className="mt-4 text-sm font-medium text-ink-500">
+          <p className="mt-4 text-sm font-medium text-[var(--text-subtle)]">
             {posts.length} post{posts.length === 1 ? "" : "s"} found
           </p>
         </div>
@@ -109,7 +110,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
         <div className="mt-10">
           <Link
             href="/blog"
-            className="group inline-flex items-center gap-2 rounded-full border border-ink-200 px-5 py-2 text-sm font-medium text-ink-700 transition-all duration-200 hover:border-brand-400 hover:text-brand-500 dark:border-ink-700 dark:text-ink-300"
+            className="group inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] px-5 py-2 text-sm font-medium text-[var(--text-secondary)] transition-all duration-200 hover:border-brand-400 hover:text-brand-500"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             Back to all articles
