@@ -96,7 +96,7 @@ export default function StartHerePage() {
   return (
     <>
       {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden bg-ink-950 py-20 md:py-28">
+      <section className="relative overflow-hidden py-20 md:py-28 hero-light dark:!bg-ink-950">
         <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full bg-brand-500/10 blur-3xl" />
         <div
           className="pointer-events-none absolute inset-0"
@@ -109,11 +109,11 @@ export default function StartHerePage() {
 
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="font-heading text-4xl font-bold md:text-5xl">
-            <span className="text-white">Your Coding Journey</span>
+            <span className="text-[var(--text-primary)]">Your Coding Journey</span>
             <br />
             <span className="gradient-text">Starts Here</span>
           </h1>
-          <p className="mt-6 text-lg text-ink-400">
+          <p className="mt-6 text-lg text-[var(--text-muted)]">
             Follow this path. Don&apos;t skip ahead. Build the foundation first.
           </p>
 
