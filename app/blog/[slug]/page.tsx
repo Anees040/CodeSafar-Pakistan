@@ -25,6 +25,8 @@ import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { formatDate, getAbsoluteUrl, getCategoryMeta, siteConfig } from "@/lib/utils";
 
 export const dynamicParams = false;
+export const dynamic = "force-static";
+export const revalidate = false;
 
 interface BlogPostPageProps {
   params: {
@@ -268,7 +270,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
       <ReadingProgress />
 
       {/* ═══ POST HEADER ═══ */}
-      <section className="relative overflow-hidden bg-ink-950 py-16 md:py-24">
+      <section className="relative overflow-hidden py-16 md:py-24 hero-light dark:!bg-ink-950">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -281,13 +283,13 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
         <div className="relative z-10 mx-auto max-w-4xl px-6">
           <CategoryBadge category={post.category} />
-          <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-white md:text-5xl">
+          <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white md:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-ink-400">
+          <p className="mt-4 max-w-3xl text-lg text-[var(--text-muted)]">
             {post.description}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-ink-500">
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)]">
             <span>{formatDate(post.date)}</span>
             <span className="text-ink-700">•</span>
             <span>{post.readTime}</span>
@@ -345,17 +347,17 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
 
               {/* Author card */}
-              <div className="relative overflow-hidden rounded-2xl border border-brand-500/20 bg-ink-950 p-6">
+              <div className="relative overflow-hidden rounded-2xl border border-brand-500/20 bg-[var(--bg-secondary)] dark:bg-ink-950 p-6">
                 <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-indigo-500/5" />
                 <div className="relative z-10 flex items-center gap-4">
                   <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-indigo-500 text-base font-bold text-white">
                     {authorInitials}
                   </div>
                   <div>
-                    <p className="font-heading text-lg font-semibold text-white">
+                    <p className="font-heading text-lg font-semibold text-[var(--text-primary)]">
                       {post.author}
                     </p>
-                    <p className="mt-1 text-sm text-ink-400">
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">
                       Developer and educator helping Pakistani students build practical tech careers.
                     </p>
                   </div>
