@@ -96,7 +96,7 @@ export default function StartHerePage() {
   return (
     <>
       {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden py-20 md:py-28 hero-light dark:!bg-ink-950">
+      <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-br from-purple-50 to-stone-50 dark:bg-gradient-to-br dark:from-zinc-950 dark:to-purple-950/20">
         <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full bg-brand-500/10 blur-3xl" />
         <div
           className="pointer-events-none absolute inset-0"
@@ -109,11 +109,11 @@ export default function StartHerePage() {
 
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h1 className="font-heading text-4xl font-bold md:text-5xl">
-            <span className="text-[var(--text-primary)]">Your Coding Journey</span>
+            <span className="text-stone-900 dark:text-white">Your Coding Journey</span>
             <br />
             <span className="gradient-text">Starts Here</span>
           </h1>
-          <p className="mt-6 text-lg text-[var(--text-muted)]">
+          <p className="mt-6 text-lg text-stone-600 dark:text-zinc-300">
             Follow this path. Don&apos;t skip ahead. Build the foundation first.
           </p>
 
@@ -131,7 +131,7 @@ export default function StartHerePage() {
                   {i + 1}
                 </div>
                 {i < learningPath.length - 1 && (
-                  <div className="h-0.5 w-6 bg-ink-800 sm:w-10" />
+                  <div className="h-0.5 w-6 bg-stone-200 dark:bg-zinc-700 sm:w-10" />
                 )}
               </div>
             ))}
@@ -143,7 +143,7 @@ export default function StartHerePage() {
       <div className="mx-auto max-w-3xl px-6 py-16">
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-brand-500 via-brand-500/50 to-ink-800 md:left-8" />
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-brand-500 via-brand-500/50 to-stone-200 dark:to-zinc-700 md:left-8" />
 
           <div className="space-y-8 stagger-children">
             {learningPath.map((step, index) => (
@@ -162,21 +162,21 @@ export default function StartHerePage() {
                   {index + 1}
                 </div>
 
-                <div className="rounded-2xl border border-ink-200 bg-white p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-500/10 dark:border-ink-800 dark:bg-ink-900">
+                <div className="rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-500/10 dark:bg-zinc-900 dark:border-zinc-700/50">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h2 className="font-heading text-xl font-semibold text-ink-900 dark:text-white">
+                    <h2 className="font-heading text-xl font-semibold text-stone-900 dark:text-white">
                       {step.title}
                     </h2>
-                    <span className="rounded-full bg-brand-50 px-3 py-0.5 text-xs font-medium text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+                    <span className="rounded-full border border-purple-200 bg-purple-50 px-3 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800/50">
                       {step.timeline}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm text-ink-500 dark:text-ink-400 leading-relaxed">
+                  <p className="mt-3 text-sm text-stone-600 dark:text-zinc-400 leading-relaxed">
                     {step.description}
                   </p>
                   <Link
                     href={step.href}
-                    className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-500 hover:text-brand-600 transition-colors"
+                    className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
                   >
                     {index === 0 ? (
                       <>
