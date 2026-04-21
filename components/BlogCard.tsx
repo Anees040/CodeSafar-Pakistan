@@ -32,7 +32,7 @@ export default function BlogCard({ post }: BlogCardProps) {
   const IconComponent = categoryIcons[post.category] || Code2;
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-[var(--border-light)] bg-[var(--bg-card)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-xl hover:shadow-brand-500/10 cursor-pointer">
+    <article className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/50 hover:shadow-xl hover:shadow-purple-500/10 cursor-pointer dark:bg-zinc-900 dark:border-zinc-700/50 dark:hover:border-purple-500/40 dark:hover:shadow-[0_20px_40px_rgba(168,85,247,0.12)]">
       <Link href={`/blog/${post.slug}`} aria-label={post.title}>
         {post.featuredImage ? (
           <div className="relative overflow-hidden">
@@ -51,7 +51,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             </div>
           </div>
         ) : (
-          <div className={`relative aspect-video w-full bg-gradient-to-br ${gradient} overflow-hidden`}>
+          <div className={`relative aspect-video w-full bg-gradient-to-br ${gradient} overflow-hidden dark:opacity-80`}>
             {/* Dot pattern overlay */}
             <div
               className="absolute inset-0 opacity-20"
@@ -88,16 +88,16 @@ export default function BlogCard({ post }: BlogCardProps) {
 
         <div className="space-y-2">
           <Link href={`/blog/${post.slug}`}>
-            <h3 className="line-clamp-2 font-heading text-lg font-semibold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-brand-600 dark:group-hover:text-brand-400">
+            <h3 className="line-clamp-2 font-heading text-lg font-semibold text-stone-900 dark:text-white transition-colors duration-200 group-hover:text-purple-600 dark:group-hover:text-purple-300">
               {post.title}
             </h3>
           </Link>
-          <p className="line-clamp-3 text-sm text-[var(--text-muted)]">
+          <p className="line-clamp-3 text-sm text-stone-600 dark:text-zinc-400">
             {post.excerpt}
           </p>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--border-light)] pt-3 text-xs text-[var(--text-subtle)]">
+        <div className="flex items-center justify-between border-t border-stone-200 dark:border-zinc-700/50 pt-3 text-xs text-stone-500 dark:text-zinc-500">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1">
               <Clock3 className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           </div>
           <Link
             href={`/blog/${post.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-medium text-brand-500 transition-all group-hover:gap-2"
+            className="inline-flex items-center gap-1 text-sm font-medium text-purple-600 dark:text-purple-400 transition-all group-hover:gap-2"
           >
             Read more
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
