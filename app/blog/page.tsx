@@ -41,8 +41,10 @@ export default function BlogPage() {
   const allPosts = getAllPosts();
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
-      <BlogListingClient posts={allPosts} />
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
+      <div className="mx-auto max-w-7xl px-6 py-16">
+        <BlogListingClient posts={allPosts} />
+      </div>
     </div>
   );
 }
