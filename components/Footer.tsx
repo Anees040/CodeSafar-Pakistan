@@ -22,19 +22,20 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24 border-t border-brand-500/20 bg-ink-950 text-white noise-texture">
+    <footer className="relative bg-slate-50 dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800">
       <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-indigo-500 text-[11px] font-extrabold text-white">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-indigo-500 text-[11px] font-extrabold text-white">
               CS
             </div>
-            <span className="font-heading text-lg font-bold">
-              <span className="gradient-text">CodeSafar</span>
+            <span className="font-heading text-xl font-bold">
+              <span className="text-slate-900 dark:text-white">CodeSafar</span>
+              <span className="text-purple-600">Pakistan</span>
             </span>
           </div>
-          <p className="mt-4 text-ink-300">{siteConfig.tagline}</p>
-          <p className="mt-3 text-sm text-ink-500">
+          <p className="text-slate-600 dark:text-zinc-400 text-sm mt-2">{siteConfig.tagline}</p>
+          <p className="text-slate-400 dark:text-zinc-500 text-xs mt-1">
             🇵🇰 Made for Pakistani students
           </p>
 
@@ -49,7 +50,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink-800 text-ink-400 transition-all duration-200 hover:border-brand-500 hover:text-brand-400 hover:scale-110"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 transition-all duration-200 hover:border-purple-200 dark:hover:border-purple-500/50 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-zinc-700 hover:scale-110"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -59,15 +60,15 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-heading text-lg font-semibold text-white">
+          <h4 className="text-slate-500 dark:text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-4">
             Quick Links
           </h4>
-          <ul className="mt-4 space-y-3 text-ink-400">
+          <ul className="space-y-3">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="transition-colors duration-200 hover:text-brand-400"
+                  className="text-slate-600 dark:text-zinc-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors duration-200 text-sm"
                 >
                   {link.label}
                 </Link>
@@ -77,15 +78,15 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-heading text-lg font-semibold text-white">
+          <h4 className="text-slate-500 dark:text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-4">
             Categories
           </h4>
-          <ul className="mt-4 space-y-3 text-ink-400">
+          <ul className="space-y-3">
             {CATEGORIES.map((category) => (
               <li key={category.slug}>
                 <Link
                   href={`/category/${category.slug}`}
-                  className="transition-colors duration-200 hover:text-brand-400"
+                  className="text-slate-600 dark:text-zinc-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors duration-200 text-sm"
                 >
                   {category.name}
                 </Link>
@@ -95,12 +96,12 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative z-10 border-t border-ink-800">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-sm text-ink-500 md:flex-row">
-          <p>
+      <div className="relative z-10 border-t border-slate-200 dark:border-zinc-800">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 md:flex-row">
+          <p className="text-slate-400 dark:text-zinc-500 text-sm">
             © {year} {siteConfig.name}. All rights reserved.
           </p>
-          <p>Crafted with ☕ and late nights in Pakistan 🇵🇰</p>
+          <p className="text-slate-400 dark:text-zinc-500 text-sm">Crafted with ☕ and late nights in Pakistan 🇵🇰</p>
         </div>
       </div>
     </footer>
