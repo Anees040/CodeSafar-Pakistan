@@ -100,7 +100,7 @@ export default function AboutPage() {
   return (
     <>
       {/* ═══ HERO ═══ */}
-      <section className="relative overflow-hidden py-20 md:py-28 hero-light dark:!bg-ink-950">
+      <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-br from-purple-50 to-stone-50 dark:bg-gradient-to-br dark:from-zinc-950 dark:to-purple-950/20">
         <div className="pointer-events-none absolute -top-20 right-0 h-[500px] w-[500px] rounded-full bg-brand-500/10 blur-3xl" />
         <div
           className="pointer-events-none absolute inset-0"
@@ -118,7 +118,7 @@ export default function AboutPage() {
           </div>
 
           <h1 className="mt-8 font-heading text-4xl font-bold md:text-5xl">
-            <span className="text-[var(--text-primary)]">Hi, I&apos;m Muhammad Anees </span>
+            <span className="text-stone-900 dark:text-white">Hi, I&apos;m Muhammad Anees </span>
             <span className="inline-block animate-float" style={{ animationDuration: "2s" }}>👋</span>
           </h1>
 
@@ -128,11 +128,11 @@ export default function AboutPage() {
             </span>
           </p>
 
-          <p className="mt-2 text-sm text-[var(--text-subtle)]">
+          <p className="mt-2 text-sm text-stone-500 dark:text-zinc-500">
             📍 Pakistan
           </p>
 
-          <p className="mx-auto mt-6 max-w-2xl text-[var(--text-muted)] leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-stone-600 dark:text-zinc-400 leading-relaxed">
             I built this blog for Pakistani students who want practical direction,
             not random motivation. You will find honest roadmaps, beginner-friendly
             tutorials, and freelancing advice that fits our local realities.
@@ -143,33 +143,33 @@ export default function AboutPage() {
       <div className="mx-auto max-w-5xl px-6">
         {/* ═══ WHO I AM ═══ */}
         <section className="py-16">
-          <h2 className="font-heading text-3xl font-bold text-ink-900 dark:text-white">
+          <h2 className="font-heading text-3xl font-bold text-stone-900 dark:text-white">
             Who I Am
           </h2>
           <div className="mt-2 h-1 w-12 rounded-full bg-brand-500" />
-          <p className="mt-6 text-ink-600 dark:text-ink-300 leading-relaxed">
+          <p className="mt-6 text-stone-600 dark:text-zinc-300 leading-relaxed">
             I am a developer and educator focused on helping students transition from
             confusion to confidence. I have seen talented people quit because they
             lacked clear steps, community support, and feedback. This platform is
             designed to solve that gap with actionable content.
           </p>
 
-          <h2 className="mt-12 font-heading text-3xl font-bold text-ink-900 dark:text-white">
+          <h2 className="mt-12 font-heading text-3xl font-bold text-stone-900 dark:text-white">
             Why I Started This Blog
           </h2>
           <div className="mt-2 h-1 w-12 rounded-full bg-brand-500" />
-          <p className="mt-6 text-ink-600 dark:text-ink-300 leading-relaxed">
+          <p className="mt-6 text-stone-600 dark:text-zinc-300 leading-relaxed">
             Most online advice is too broad. Pakistani students need guidance that
             considers budget constraints, internet limitations, university schedules,
             and the local freelancing ecosystem. Every article is written with that
             lens.
           </p>
 
-          <h2 className="mt-12 font-heading text-3xl font-bold text-ink-900 dark:text-white">
+          <h2 className="mt-12 font-heading text-3xl font-bold text-stone-900 dark:text-white">
             Who This Blog Is For
           </h2>
           <div className="mt-2 h-1 w-12 rounded-full bg-brand-500" />
-          <p className="mt-6 text-ink-600 dark:text-ink-300 leading-relaxed">
+          <p className="mt-6 text-stone-600 dark:text-zinc-300 leading-relaxed">
             This blog is for students aged 17 to 25 who want to learn programming,
             build a portfolio, and create a sustainable career in tech. If you are
             starting from zero, you are exactly in the right place.
@@ -178,7 +178,7 @@ export default function AboutPage() {
 
         {/* ═══ WHAT I BELIEVE ═══ */}
         <section className="py-16">
-          <h2 className="font-heading text-3xl font-bold text-ink-900 dark:text-white">
+          <h2 className="font-heading text-3xl font-bold text-stone-900 dark:text-white">
             What I Believe
           </h2>
           <div className="mt-2 h-1 w-12 rounded-full bg-brand-500" />
@@ -189,15 +189,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={belief.title}
-                  className="rounded-2xl border border-ink-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/10 dark:border-ink-800 dark:bg-ink-900"
+                  className="rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-500/10 dark:bg-zinc-900 dark:border-zinc-700/50"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-900/30 dark:text-brand-400">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-4 font-heading text-base font-semibold text-ink-900 dark:text-white leading-snug">
+                  <h3 className="mt-4 font-heading text-base font-semibold text-stone-900 dark:text-white leading-snug">
                     {belief.title}
                   </h3>
-                  <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
+                  <p className="mt-2 text-sm text-stone-600 dark:text-zinc-400">
                     {belief.description}
                   </p>
                 </div>
@@ -208,7 +208,7 @@ export default function AboutPage() {
 
         {/* ═══ SKILLS ═══ */}
         <section className="py-16">
-          <h2 className="font-heading text-3xl font-bold text-ink-900 dark:text-white">
+          <h2 className="font-heading text-3xl font-bold text-stone-900 dark:text-white">
             Tech Skills
           </h2>
           <div className="mt-2 h-1 w-12 rounded-full bg-brand-500" />
@@ -217,7 +217,7 @@ export default function AboutPage() {
             {skills.map((skill) => (
               <span
                 key={skill}
-                className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-medium text-ink-700 transition-all duration-200 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-all duration-200 hover:border-purple-400 hover:text-purple-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-purple-500 dark:hover:text-purple-400"
               >
                 <Code2 className="h-3.5 w-3.5" />
                 {skill}
@@ -228,7 +228,7 @@ export default function AboutPage() {
 
         {/* ═══ TIMELINE ═══ */}
         <section className="py-16">
-          <h2 className="font-heading text-3xl font-bold text-ink-900 dark:text-white">
+          <h2 className="font-heading text-3xl font-bold text-stone-900 dark:text-white">
             My Journey
           </h2>
           <div className="mt-2 h-1 w-12 rounded-full bg-brand-500" />
@@ -237,14 +237,14 @@ export default function AboutPage() {
             {timeline.map((item) => (
               <article
                 key={item.year}
-                className="relative rounded-2xl border border-ink-200 bg-white p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-500/10 dark:border-ink-800 dark:bg-ink-900"
+                className="relative rounded-2xl border border-stone-200 bg-white p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-500/10 dark:bg-zinc-900 dark:border-zinc-700/50"
               >
                 <span className="absolute -left-[41px] top-6 flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-indigo-500 ring-4 ring-white dark:ring-ink-950" />
                 <p className="text-sm font-bold text-brand-500">{item.year}</p>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-ink-900 dark:text-white">
+                <h3 className="mt-2 font-heading text-xl font-semibold text-stone-900 dark:text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
+                <p className="mt-2 text-sm text-stone-600 dark:text-zinc-400">
                   {item.detail}
                 </p>
               </article>
@@ -254,13 +254,13 @@ export default function AboutPage() {
       </div>
 
       {/* ═══ CTA ═══ */}
-      <section className="relative overflow-hidden bg-ink-950 py-16">
+      <section className="relative overflow-hidden bg-stone-900 py-16 dark:bg-zinc-950">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-500/10 to-indigo-500/10" />
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-heading text-3xl font-bold">
             <span className="gradient-text">Want to work with me?</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-ink-400">
+          <p className="mx-auto mt-4 max-w-xl text-stone-400 dark:text-zinc-400">
             I am available for mentorship, workshops, and student-focused
             training sessions.
           </p>
