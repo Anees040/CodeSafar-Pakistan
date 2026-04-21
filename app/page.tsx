@@ -62,42 +62,50 @@ export default function HomePage() {
   return (
     <>
       {/* ═══ HERO SECTION ═══ */}
-      <section className="relative min-h-[85vh] overflow-hidden bg-ink-950 dark:bg-ink-950 flex items-center hero-light dark:!bg-ink-950">
+      <section className="relative min-h-[85vh] overflow-hidden bg-gradient-to-br from-purple-50 via-white to-green-50 dark:bg-gradient-to-br dark:from-zinc-950 dark:via-zinc-900 dark:to-purple-950/30 flex items-center">
         {/* Grid pattern */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-100"
+          className="pointer-events-none absolute inset-0 opacity-100 dark:hidden"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px)",
+              "linear-gradient(rgba(147,51,234,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(147,51,234,0.04) 1px, transparent 1px)",
+            backgroundSize: "50px 50px",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-100 hidden dark:block"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(168,85,247,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.08) 1px, transparent 1px)",
             backgroundSize: "50px 50px",
           }}
         />
 
         {/* Animated gradient orbs */}
-        <div className="pointer-events-none absolute -top-20 right-0 h-[600px] w-[600px] rounded-full bg-brand-500/8 dark:bg-brand-500/15 blur-3xl animate-float" />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-[400px] w-[400px] rounded-full bg-indigo-500/6 dark:bg-indigo-500/10 blur-3xl animate-float" style={{ animationDelay: "1.5s" }} />
+        <div className="pointer-events-none absolute -top-20 right-0 h-[600px] w-[600px] rounded-full bg-brand-500/8 dark:bg-brand-500/20 blur-3xl animate-float" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 h-[400px] w-[400px] rounded-full bg-indigo-500/6 dark:bg-indigo-500/15 blur-3xl animate-float" style={{ animationDelay: "1.5s" }} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.8fr]">
             {/* Left column */}
             <div className="space-y-8">
               {/* Badge */}
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-300 animate-fade-in">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-purple-300 dark:border-purple-500/50 animate-fade-in">
                 <Sparkles className="h-3.5 w-3.5" />
                 For Pakistani Students
               </span>
 
               {/* Headline */}
               <h1 className="font-heading text-4xl font-bold leading-[1.1] md:text-6xl">
-                <span className="text-[var(--text-primary)]">Build Your</span>
+                <span className="text-stone-900 dark:text-white">Build Your</span>
                 <br />
                 <span className="gradient-text">Tech Career</span>
                 <br />
-                <span className="text-[var(--text-primary)]">in Pakistan</span>
+                <span className="text-stone-900 dark:text-white">in Pakistan</span>
               </h1>
 
               {/* Subheadline */}
-              <p className="max-w-lg text-lg text-[var(--text-muted)] leading-relaxed">
+              <p className="max-w-lg text-lg text-stone-600 dark:text-zinc-300 leading-relaxed">
                 Stop watching tutorials. Start building real skills, real
                 projects, and real income — guided by someone who&apos;s on the
                 same journey as you.
@@ -114,18 +122,18 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/start-here"
-                  className="inline-flex items-center rounded-full border border-[var(--border-medium)] px-7 py-3.5 text-sm font-semibold text-[var(--text-secondary)] transition-all duration-300 hover:border-brand-500/50 hover:bg-brand-500/5 hover:text-brand-600 dark:hover:text-white"
+                  className="inline-flex items-center rounded-full border border-stone-200 dark:border-zinc-700/50 px-7 py-3.5 text-sm font-semibold text-stone-700 dark:text-zinc-200 transition-all duration-300 hover:border-brand-500/50 hover:bg-brand-500/5 hover:text-brand-600 dark:hover:text-white"
                 >
                   View Roadmap
                 </Link>
               </div>
 
               {/* Social proof */}
-              <p className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-subtle)]">
+              <p className="flex flex-wrap items-center gap-3 text-sm text-stone-500 dark:text-zinc-400">
                 <span>📚 {latestPosts.length} articles published</span>
-                <span className="text-[var(--border-medium)]">·</span>
+                <span className="text-stone-300 dark:text-zinc-700">·</span>
                 <span>🇵🇰 Made in Pakistan</span>
-                <span className="text-[var(--border-medium)]">·</span>
+                <span className="text-stone-300 dark:text-zinc-700">·</span>
                 <span>💡 Free forever</span>
               </p>
             </div>
@@ -214,7 +222,7 @@ export default function HomePage() {
       </section>
 
       {/* ═══ STATS BAR ═══ */}
-      <section className="bg-[var(--bg-secondary)] border-y border-[var(--border-light)] dark:bg-ink-900 dark:border-ink-800">
+      <section className="bg-stone-100 border-y border-stone-200 dark:bg-zinc-900 dark:border-zinc-700/50">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex items-center justify-between gap-6 py-5 overflow-x-auto no-scrollbar">
             {[
@@ -225,7 +233,7 @@ export default function HomePage() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-shrink-0 items-center gap-2.5 text-sm font-medium text-[var(--text-muted)]"
+                className="flex flex-shrink-0 items-center gap-2.5 text-sm font-medium text-stone-700 dark:text-zinc-300"
               >
                 <span className="text-lg">{stat.icon}</span>
                 {stat.label}
@@ -236,21 +244,21 @@ export default function HomePage() {
       </section>
 
       {/* ═══ LATEST ARTICLES ═══ */}
-      <section className="py-20 bg-[var(--bg-primary)]">
+      <section className="py-20 bg-stone-50 dark:bg-zinc-950">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-heading text-4xl font-bold text-[var(--text-primary)]">
+              <h2 className="font-heading text-4xl font-bold text-stone-900 dark:text-white">
                 Latest from the Blog
               </h2>
               <div className="mt-3 h-1 w-12 rounded-full bg-brand-500" />
-              <p className="mt-4 text-[var(--text-muted)]">
+              <p className="mt-4 text-stone-500 dark:text-zinc-400">
                 Fresh, practical posts focused on coding skills and career growth.
               </p>
             </div>
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-500 hover:text-brand-600 transition-colors"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
             >
               View all articles
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -262,14 +270,14 @@ export default function HomePage() {
       </section>
 
       {/* ═══ CATEGORIES ═══ */}
-      <section id="categories" className="py-20 bg-[var(--bg-secondary)]">
+      <section id="categories" className="py-20 bg-white dark:bg-zinc-900">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-12">
-            <h2 className="font-heading text-4xl font-bold text-[var(--text-primary)]">
+            <h2 className="font-heading text-4xl font-bold text-stone-900 dark:text-white">
               Explore Categories
             </h2>
             <div className="mt-3 h-1 w-12 rounded-full bg-brand-500" />
-            <p className="mt-4 text-[var(--text-muted)]">
+            <p className="mt-4 text-stone-500 dark:text-zinc-400">
               Pick a learning lane and build momentum one practical step at a
               time.
             </p>
@@ -283,23 +291,23 @@ export default function HomePage() {
                 <Link
                   key={category.slug}
                   href={`/category/${category.slug}`}
-                  className="group flex items-start gap-4 rounded-2xl border border-[var(--border-light)] bg-[var(--bg-card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-xl hover:shadow-brand-500/10"
+                  className="group flex items-start gap-4 rounded-2xl border border-stone-200 bg-white shadow-sm dark:bg-zinc-800/80 dark:border-zinc-700/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-purple-500/50 dark:hover:bg-zinc-800"
                 >
-                  <div className="flex-shrink-0 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500 transition-colors group-hover:bg-brand-500 group-hover:text-white dark:bg-brand-900/30 dark:text-brand-400">
+                  <div className="flex-shrink-0 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-500 transition-colors group-hover:bg-purple-500 group-hover:text-white dark:bg-purple-900/30 dark:text-purple-500">
                     <Icon className="h-6 w-6" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-heading text-lg font-semibold text-[var(--text-primary)]">
+                    <h3 className="font-heading text-lg font-semibold text-stone-900 dark:text-white">
                       {category.name}
                     </h3>
-                    <p className="mt-1 text-sm text-[var(--text-muted)]">
+                    <p className="mt-1 text-sm text-stone-500 dark:text-zinc-400">
                       {category.description}
                     </p>
-                    <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-brand-500">
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
                       {category.count} article{category.count === 1 ? "" : "s"}
                     </p>
                   </div>
-                  <ArrowRight className="h-5 w-5 flex-shrink-0 text-[var(--text-subtle)] transition-all group-hover:text-brand-500 group-hover:translate-x-1" />
+                  <ArrowRight className="h-5 w-5 flex-shrink-0 text-stone-400 dark:text-zinc-500 transition-all dark:group-hover:text-purple-400 group-hover:translate-x-1" />
                 </Link>
               );
             })}
@@ -308,35 +316,33 @@ export default function HomePage() {
       </section>
 
       {/* ═══ NEWSLETTER ═══ */}
-      <section className="relative py-20 overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-600">
-        {/* Background decoration */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[400px] w-[600px] rounded-full bg-white/5 blur-3xl" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 text-center">
-          <div className="mx-auto max-w-2xl">
-            <h2 className="font-heading text-4xl font-bold">
-              <span className="text-white">Get articles delivered</span>
-              <br />
-              <span className="text-white/80">to your inbox</span>
+      <section className="bg-slate-50 dark:bg-zinc-900 py-24 px-4">
+        <div className="relative mx-auto max-w-3xl rounded-3xl bg-white dark:bg-zinc-800/80 p-8 md:p-16 overflow-hidden shadow-[0_20px_60px_rgba(147,51,234,0.08)] dark:shadow-[0_20px_60px_rgba(168,85,247,0.1)] border border-purple-500/15 dark:border-purple-500/20">
+          {/* Decorative element */}
+          <div className="pointer-events-none absolute -top-24 -left-24 w-[300px] h-[300px] bg-purple-500/10 dark:bg-purple-500/15 blur-3xl rounded-full" />
+          
+          <div className="relative z-10 text-center">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
+              Get articles in your inbox
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-white/70">
+            <p className="mt-3 text-slate-500 dark:text-zinc-400 text-base">
               Join students learning to code in Pakistan. No spam — just practical
               tech content every week.
             </p>
 
-            {/* Avatar placeholders */}
+            {/* Avatar row */}
             <div className="mt-6 flex items-center justify-center gap-1">
-              {["bg-white/20", "bg-white/15", "bg-white/10"].map((bg, i) => (
+              {["A", "M", "S"].map((initial, i) => (
                 <div
                   key={i}
-                  className={`h-8 w-8 rounded-full ${bg} border-2 border-white/20 ${
+                  className={`h-8 w-8 rounded-full bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-xs font-bold ${
                     i > 0 ? "-ml-2" : ""
-                  } flex items-center justify-center text-[10px] font-bold text-white`}
+                  }`}
                 >
-                  {["A", "M", "S"][i]}
+                  {initial}
                 </div>
               ))}
-              <span className="ml-3 text-sm text-white/60">
+              <span className="ml-3 text-sm text-slate-500 dark:text-zinc-500 font-medium">
                 Join the community
               </span>
             </div>
@@ -344,6 +350,10 @@ export default function HomePage() {
             <div className="mt-8">
               <NewsletterForm compact />
             </div>
+            
+            <p className="mt-4 text-slate-400 dark:text-zinc-500 text-xs">
+              No spam. Unsubscribe at any time.
+            </p>
           </div>
         </div>
       </section>
