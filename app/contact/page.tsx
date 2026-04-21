@@ -66,26 +66,32 @@ export default function ContactPage() {
 
     setState("submitting");
 
-    if (!FORMSPREE_ID || FORMSPREE_ID === "your_form_id_here") {
+      if (!FORMSPREE_ID || FORMSPREE_ID === "your_form_id_here") {
       const subject = encodeURIComponent(formData.subject);
       const body = encodeURIComponent(
         `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
       );
       window.open(
-        `mailto:sp23-bse-030@isbstudent.comsats.edu.pk?subject=${subject}&body=${body}`
+        `mailto:muhammadanees0511@gmail.com?subject=${subject}&body=${body}`
       );
       setState("success");
       return;
     }
 
     try {
-      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      const response = await fetch('https://formspree.io/f/xrerlakj', {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _replyto: formData.email,
+        }),
       });
 
       if (response.ok) {
@@ -107,10 +113,10 @@ export default function ContactPage() {
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
             <CheckCircle className="h-10 w-10 text-green-600 dark:text-green-400" />
           </div>
-          <h1 className="mt-6 font-heading text-3xl font-bold text-[var(--text-primary)]">
+          <h1 className="mt-6 font-heading text-3xl font-bold text-stone-900 dark:text-white">
             Message Sent! 🎉
           </h1>
-          <p className="mt-3 text-[var(--text-muted)]">
+          <p className="mt-3 text-stone-600 dark:text-zinc-400">
             Thank you for reaching out. I&apos;ll get back to you within 48
             hours, InshAllah.
           </p>
@@ -127,16 +133,16 @@ export default function ContactPage() {
   }
 
   const inputClass = (field: keyof FormErrors) =>
-    `w-full rounded-xl border px-4 py-3 text-base outline-none transition-all duration-200 bg-[var(--bg-card)] text-[var(--text-primary)] placeholder:text-[var(--text-subtle)] ${
+    `w-full rounded-xl border px-4 py-3 text-base outline-none transition-all duration-200 bg-white border-stone-200 text-stone-900 placeholder-stone-400 focus:border-purple-400 focus:ring-purple-500/20 dark:bg-zinc-800 dark:border-zinc-600 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-purple-500 dark:focus:ring-purple-500/20 ${
       touched[field] && errors[field]
-        ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20"
-        : "border-[var(--border-light)] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+        ? "border-red-500 dark:border-red-400 focus:border-red-500 focus:ring-red-500/20 dark:focus:border-red-400 dark:focus:ring-red-400/20"
+        : ""
     }`;
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-950 py-16 md:py-20 dark:bg-ink-950">
+      <section className="relative overflow-hidden bg-stone-900 py-16 md:py-20 dark:bg-zinc-950">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -166,43 +172,43 @@ export default function ContactPage() {
 
         <div className="grid gap-10 lg:grid-cols-[2fr_3fr]">
           {/* Left — Contact Info */}
-          <div className="space-y-6">
-            <h2 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
+          <div className="space-y-6 rounded-2xl p-6 md:p-8 bg-white border border-stone-200 dark:bg-zinc-900 dark:border-zinc-700/50 shadow-sm">
+            <h2 className="font-heading text-2xl font-bold text-stone-900 dark:text-white">
               Let&apos;s Connect
             </h2>
-            <p className="text-[var(--text-muted)]">
+            <p className="text-stone-600 dark:text-zinc-400">
               Whether you have a question about coding, want to collaborate on a
               project, or just want to say hi — my inbox is always open.
             </p>
 
             <div className="space-y-4 pt-2">
               <div className="flex items-center gap-3 text-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-950/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-500 dark:bg-purple-950/30">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--text-primary)]">Email</p>
-                  <p className="text-[var(--text-muted)]">sp23-bse-030@isbstudent.comsats.edu.pk</p>
+                  <p className="font-medium text-stone-900 dark:text-zinc-200">Email</p>
+                  <p className="text-stone-600 dark:text-zinc-400">muhammadanees0511@gmail.com</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 text-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-950/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-500 dark:bg-purple-950/30">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--text-primary)]">Location</p>
-                  <p className="text-[var(--text-muted)]">Islamabad, Pakistan</p>
+                  <p className="font-medium text-stone-900 dark:text-zinc-200">Location</p>
+                  <p className="text-stone-600 dark:text-zinc-400">Islamabad, Pakistan</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 text-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-950/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-500 dark:bg-purple-950/30">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--text-primary)]">Response Time</p>
-                  <p className="text-[var(--text-muted)]">Within 48 hours</p>
+                  <p className="font-medium text-stone-900 dark:text-zinc-200">Response Time</p>
+                  <p className="text-stone-600 dark:text-zinc-400">Within 48 hours</p>
                 </div>
               </div>
             </div>
@@ -216,13 +222,13 @@ export default function ContactPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className={`space-y-5 rounded-2xl border border-[var(--border-light)] bg-[var(--bg-card)] p-6 shadow-sm md:p-8 ${
+            className={`space-y-5 rounded-2xl border border-stone-200 bg-white dark:bg-zinc-900 dark:border-zinc-700/50 p-6 shadow-sm md:p-8 ${
               shaking ? "animate-[shake_0.4s_ease-in-out]" : ""
             }`}
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
+                <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300">
                   Name
                 </label>
                 <input
@@ -240,7 +246,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300">
                   Email
                 </label>
                 <input
@@ -259,7 +265,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
+              <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300">
                 Subject
               </label>
               <input
@@ -277,7 +283,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
+              <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-stone-700 dark:text-zinc-300">
                 Message
               </label>
               <textarea
@@ -313,11 +319,11 @@ export default function ContactPage() {
             </button>
 
             {state === "error" && (
-              <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300">
+              <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-500 dark:border-red-800 dark:bg-red-950/30 dark:text-red-400">
                 <AlertCircle className="h-4 w-4 flex-shrink-0" />
                 Something went wrong. Please try again or{" "}
                 <a
-                  href="mailto:sp23-bse-030@isbstudent.comsats.edu.pk"
+                  href="mailto:muhammadanees0511@gmail.com"
                   className="underline font-medium"
                 >
                   email directly
