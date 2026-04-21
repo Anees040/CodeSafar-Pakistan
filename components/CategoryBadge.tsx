@@ -5,23 +5,23 @@ import { getCategoryMeta } from "@/lib/utils";
 
 const CATEGORY_STYLE: Record<CategorySlug, { bg: string; text: string; dot: string }> = {
   "web-development": {
-    bg: "bg-brand-50 dark:bg-brand-900/30",
-    text: "text-brand-700 dark:text-brand-300",
-    dot: "bg-violet-500",
+    bg: "bg-purple-50",
+    text: "text-purple-700",
+    dot: "bg-purple-500",
   },
   freelancing: {
-    bg: "bg-emerald-50 dark:bg-emerald-900/30",
-    text: "text-emerald-700 dark:text-emerald-300",
+    bg: "bg-emerald-50",
+    text: "text-emerald-700",
     dot: "bg-emerald-500",
   },
   "career-guide": {
-    bg: "bg-orange-50 dark:bg-orange-900/30",
-    text: "text-orange-700 dark:text-orange-300",
+    bg: "bg-orange-50",
+    text: "text-orange-700",
     dot: "bg-orange-500",
   },
   "tools-resources": {
-    bg: "bg-cyan-50 dark:bg-cyan-900/30",
-    text: "text-cyan-700 dark:text-cyan-300",
+    bg: "bg-cyan-50",
+    text: "text-cyan-700",
     dot: "bg-cyan-500",
   },
 };
@@ -40,7 +40,7 @@ export default function CategoryBadge({
 
   const badge = (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-transform hover:scale-105 ${style.bg} ${style.text}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-transform hover:scale-105 ${style.bg} ${style.text} dark:bg-purple-950/60 dark:text-purple-300 dark:border dark:border-purple-800/40`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
       {categoryMeta.shortName}
