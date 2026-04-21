@@ -46,65 +46,60 @@ export default function CategoriesClient({ posts, categoryCounts }: CategoriesCl
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-950 py-16 md:py-20">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px)",
-            backgroundSize: "50px 50px",
-          }}
-        />
-        <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-brand-500/10 blur-3xl" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-6 text-center">
-          <h1 className="font-heading text-4xl font-bold text-white md:text-5xl">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-purple-50/30 to-slate-50 dark:bg-gradient-to-br dark:from-zinc-950 dark:via-purple-950/20 dark:to-zinc-950 border-b border-slate-200 dark:border-zinc-800 py-20 px-4">
+        <div className="relative z-10 mx-auto max-w-7xl text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-center text-slate-900 dark:text-white">
             Browse by Category
           </h1>
-          <p className="mt-4 text-lg text-ink-400">
+          <p className="text-center text-slate-500 dark:text-zinc-400 text-lg mt-4 max-w-xl mx-auto">
             Find exactly what you&apos;re looking for
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 py-12">
-        {/* Filter Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-4 no-scrollbar -mx-2 px-2">
-          {categoryTabs.map((tab) => {
-            const isActive = activeCategory === tab.slug;
-            const count = tab.slug === "all" ? posts.length : (categoryCounts[tab.slug] || 0);
+      <div className="bg-white dark:bg-zinc-950 border-b border-slate-100 dark:border-zinc-800/50 py-6 px-4 sticky top-16 z-40 backdrop-blur-md bg-white/95 dark:bg-zinc-950/95">
+        <div className="mx-auto max-w-7xl">
+          {/* Filter Tabs */}
+          <div className="flex gap-2 overflow-x-auto pb-4 no-scrollbar -mx-2 px-2">
+            {categoryTabs.map((tab) => {
+              const isActive = activeCategory === tab.slug;
+              const count = tab.slug === "all" ? posts.length : (categoryCounts[tab.slug] || 0);
 
-            return (
-              <button
-                key={tab.slug}
-                type="button"
-                onClick={() => handleFilter(tab.slug)}
-                className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 border ${
-                  isActive
-                    ? `bg-gradient-to-r ${tab.color} text-white border-transparent shadow-lg shadow-brand-500/10`
-                    : "bg-[var(--bg-secondary)] text-[var(--text-muted)] border-[var(--border-light)] hover:border-brand-300 hover:text-[var(--text-primary)]"
-                }`}
-              >
-                <span>{tab.icon}</span>
-                <span className="whitespace-nowrap">{tab.label}</span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+              return (
+                <button
+                  key={tab.slug}
+                  type="button"
+                  onClick={() => handleFilter(tab.slug)}
+                  className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 border ${
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-[var(--bg-primary)] text-[var(--text-subtle)]"
+                      ? "bg-purple-600 text-white border-purple-600 shadow-lg shadow-purple-500/20"
+                      : "bg-white border-slate-200 text-slate-600 hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-purple-500/50 dark:hover:text-purple-300 dark:hover:bg-zinc-700/80"
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{tab.icon}</span>
+                  <span className="whitespace-nowrap">{tab.label}</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                      isActive
+                        ? "bg-purple-500 text-white"
+                        : "bg-slate-100 text-slate-500 dark:bg-zinc-700 dark:text-zinc-400"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
+      </div>
 
+      <div className="mx-auto max-w-7xl px-6 py-12">
         {/* Results count */}
-        <p className="mt-6 mb-8 text-sm text-[var(--text-muted)]">
+        <p className="text-slate-500 dark:text-zinc-500 text-sm font-medium py-4 px-4">
           {filteredPosts.length} article{filteredPosts.length !== 1 ? "s" : ""} in{" "}
-          <span className="font-semibold text-[var(--text-primary)]">{activeLabel}</span>
+          <span className="font-semibold text-slate-900 dark:text-white">{activeLabel}</span>
         </p>
 
         {/* Posts Grid */}
