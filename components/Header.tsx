@@ -64,8 +64,8 @@ export default function Header() {
       <header
         className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
           hasScrolled
-            ? "border-[var(--border-light)] bg-[var(--bg-card)]/95 shadow-sm"
-            : "border-transparent bg-[var(--bg-card)]/80"
+            ? "border-slate-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 shadow-sm"
+            : "border-transparent bg-white/80 dark:bg-zinc-950/80"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
@@ -75,10 +75,10 @@ export default function Header() {
               CS
             </div>
             <span className="font-heading text-lg font-bold">
-              <span className="text-brand-600 dark:text-brand-400">
+              <span className="text-slate-900 dark:text-white">
                 CodeSafar
               </span>
-              <span className="text-[var(--text-subtle)] font-normal ml-1 hidden sm:inline">
+              <span className="text-purple-600 font-normal ml-1 hidden sm:inline">
                 Pakistan
               </span>
             </span>
@@ -93,8 +93,8 @@ export default function Header() {
                 prefetch={true}
                 className={`relative px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-200 rounded-lg ${
                   isActiveRoute(link.href)
-                    ? "text-brand-600 dark:text-brand-400"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    ? "text-purple-600 dark:text-white"
+                    : "text-slate-600 dark:text-zinc-400 hover:text-purple-600 dark:hover:text-white"
                 }`}
               >
                 {link.label}
