@@ -270,7 +270,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
       <ReadingProgress />
 
       {/* ═══ POST HEADER ═══ */}
-      <section className="relative overflow-hidden py-16 md:py-24 hero-light dark:!bg-ink-950">
+      <section className="relative overflow-hidden py-16 md:py-24 bg-gradient-to-br from-purple-50 to-stone-50 dark:bg-gradient-to-br dark:from-zinc-950 dark:to-purple-950/20">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -283,13 +283,13 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
         <div className="relative z-10 mx-auto max-w-4xl px-6">
           <CategoryBadge category={post.category} />
-          <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-[var(--text-primary)] dark:text-white md:text-5xl">
+          <h1 className="mt-6 font-heading text-3xl font-bold leading-tight text-stone-900 dark:text-white md:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 max-w-3xl text-lg text-[var(--text-muted)]">
+          <p className="mt-4 max-w-3xl text-lg text-stone-600 dark:text-zinc-300">
             {post.description}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)]">
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-stone-500 dark:text-zinc-400">
             <span>{formatDate(post.date)}</span>
             <span className="text-ink-700">•</span>
             <span>{post.readTime}</span>
@@ -302,13 +302,15 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
       </section>
 
       {/* ═══ ARTICLE CONTENT ═══ */}
-      <article className="mx-auto max-w-7xl px-6 py-16">
+      <div className="mx-auto max-w-7xl px-4 py-12">
         <SEOHead jsonLd={jsonLd} />
 
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div>
-            {/* Mobile TOC */}
-            <TableOfContents headings={post.headings} />
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-12 mt-12">
+          <article className="min-w-0 max-w-[720px]">
+            {/* Mobile TOC - only visible on mobile, hidden on desktop */}
+            <div className="lg:hidden mb-8">
+              <TableOfContents headings={post.headings} />
+            </div>
 
             <div className="prose prose-slate max-w-none dark:prose-invert">
               <MDXRemote
@@ -384,14 +386,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
               </section>
             </section>
-          </div>
+          </article>
 
           {/* Desktop TOC */}
-          <div className="hidden lg:block">
-            <TableOfContents headings={post.headings} />
-          </div>
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <TableOfContents headings={post.headings} />
+            </div>
+          </aside>
         </div>
-      </article>
+      </div>
     </>
   );
 }
