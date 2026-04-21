@@ -63,19 +63,19 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
     <>
       <header className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-5xl font-bold text-ink-900 dark:text-white">
+          <h1 className="font-heading text-5xl font-bold text-stone-900 dark:text-white">
             All Articles
           </h1>
           <div className="mt-2 h-1 w-12 rounded-full bg-gradient-to-r from-brand-500 to-indigo-500" />
-          <p className="mt-4 text-ink-500 dark:text-ink-400">
+          <p className="mt-4 text-stone-500 dark:text-zinc-400">
             {filteredPosts.length} post{filteredPosts.length === 1 ? "" : "s"}
             {selectedCategory !== "all" ? " in this category" : ""}
           </p>
         </div>
       </header>
 
-      <section className="mb-10 rounded-2xl border border-ink-200 bg-ink-50 p-5 dark:border-ink-800 dark:bg-ink-900">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+      <section className="mb-10 rounded-2xl border border-stone-200 bg-stone-50 p-5 dark:border-zinc-700/50 dark:bg-zinc-900/80">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-zinc-400">
           Filter by Category
         </p>
         <div className="flex flex-wrap gap-3">
@@ -88,8 +88,8 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
                 href={buildBlogUrl(option.slug, 1)}
                 className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? "border-brand-500 bg-brand-500 text-white shadow-md shadow-brand-500/20"
-                    : "border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
+                    ? "bg-purple-600 text-white border-purple-600 shadow-md shadow-purple-500/20"
+                    : "bg-white text-stone-600 border-stone-200 hover:bg-stone-50 hover:border-stone-300 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700 dark:hover:bg-zinc-700 dark:hover:text-zinc-200"
                 }`}
               >
                 {option.label}
@@ -104,33 +104,33 @@ export default function BlogListingClient({ posts }: BlogListingClientProps) {
         emptyMessage="No posts found for this category yet. Please check another category."
       />
 
-      <section className="mt-10 flex items-center justify-between rounded-2xl border border-ink-200 bg-ink-50 p-5 dark:border-ink-800 dark:bg-ink-900">
+      <section className="mt-10 flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900">
         {currentPage > 1 ? (
           <Link
             href={buildBlogUrl(selectedCategory, currentPage - 1)}
-            className="rounded-full border border-ink-200 px-4 py-2 text-sm font-medium text-ink-700 transition-all duration-200 hover:border-brand-400 hover:text-brand-500 dark:border-ink-700 dark:text-ink-300"
+            className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-600 transition-all duration-200 hover:border-stone-300 hover:text-stone-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
           >
             Previous
           </Link>
         ) : (
-          <span className="rounded-full border border-ink-200 px-4 py-2 text-sm text-ink-400 dark:border-ink-700 dark:text-ink-600">
+          <span className="rounded-full border border-stone-200 px-4 py-2 text-sm text-stone-400 dark:border-zinc-700 dark:text-zinc-600 disabled cursor-not-allowed">
             Previous
           </span>
         )}
 
-        <p className="text-sm text-ink-500 dark:text-ink-400">
+        <p className="text-sm text-stone-600 dark:text-zinc-400">
           Page {currentPage} of {totalPages}
         </p>
 
         {currentPage < totalPages ? (
           <Link
             href={buildBlogUrl(selectedCategory, currentPage + 1)}
-            className="rounded-full border border-ink-200 px-4 py-2 text-sm font-medium text-ink-700 transition-all duration-200 hover:border-brand-400 hover:text-brand-500 dark:border-ink-700 dark:text-ink-300"
+            className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-600 transition-all duration-200 hover:border-stone-300 hover:text-stone-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
           >
             Next
           </Link>
         ) : (
-          <span className="rounded-full border border-ink-200 px-4 py-2 text-sm text-ink-400 dark:border-ink-700 dark:text-ink-600">
+          <span className="rounded-full border border-stone-200 px-4 py-2 text-sm text-stone-400 dark:border-zinc-700 dark:text-zinc-600 disabled cursor-not-allowed">
             Next
           </span>
         )}
