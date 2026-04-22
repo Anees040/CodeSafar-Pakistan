@@ -62,11 +62,10 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
-          hasScrolled
+        className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${hasScrolled
             ? "border-slate-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 shadow-sm"
             : "border-transparent bg-white/80 dark:bg-zinc-950/80"
-        }`}
+          }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           {/* Logo */}
@@ -91,11 +90,10 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 prefetch={true}
-                className={`relative px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-200 rounded-lg ${
-                  isActiveRoute(link.href)
+                className={`relative px-3 py-2 text-sm font-medium tracking-wide transition-colors duration-200 rounded-lg ${isActiveRoute(link.href)
                     ? "text-purple-600 dark:text-white"
                     : "text-slate-600 dark:text-zinc-400 hover:text-purple-600 dark:hover:text-white"
-                }`}
+                  }`}
               >
                 {link.label}
                 {isActiveRoute(link.href) && (
@@ -163,15 +161,31 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="fixed inset-0 z-[80] bg-ink-950/98 px-6 py-8 text-white md:hidden">
-          <div className="flex items-center justify-between">
+      {/* Mobile Menu Overlay & Side Nav */}
+      <div
+        className={`fixed inset-0 z-[100] md:hidden transition-opacity duration-300 ${
+          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm"
+          onClick={() => setIsMenuOpen(false)}
+          aria-hidden="true"
+        />
+
+        {/* Side Panel */}
+        <div
+          className={`absolute right-0 top-0 bottom-0 w-[85%] max-w-sm bg-white dark:bg-zinc-950 border-l border-slate-200 dark:border-zinc-800 shadow-2xl transition-transform duration-300 ease-out flex flex-col ${
+            isMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-zinc-900">
             <div className="flex items-center gap-2.5">
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-indigo-500 text-[11px] font-extrabold text-white">
                 CS
               </div>
-              <span className="font-heading text-lg font-bold text-brand-400">
+              <span className="font-heading text-lg font-bold text-slate-900 dark:text-white">
                 CodeSafar
               </span>
             </div>
@@ -179,37 +193,42 @@ export default function Header() {
               type="button"
               onClick={() => setIsMenuOpen(false)}
               aria-label="Close menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink-700 hover:border-brand-500 transition-colors"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <nav className="mt-16 flex flex-col gap-2">
-            {navLinks.map((link) => (
+          <div className="flex-1 overflow-y-auto px-6 py-8">
+            <nav className="flex flex-col gap-3">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`font-heading text-xl font-semibold py-3 px-4 rounded-xl transition-all ${
+                    isActiveRoute(link.href)
+                      ? "text-purple-600 bg-purple-50 dark:text-purple-400 dark:bg-purple-900/20"
+                      : "text-slate-600 dark:text-zinc-300 hover:text-purple-600 hover:bg-slate-50 dark:hover:text-white dark:hover:bg-zinc-800/50"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="mt-8 pt-8 border-t border-slate-100 dark:border-zinc-900">
               <Link
-                key={link.href}
-                href={link.href}
+                href="/contact"
                 onClick={() => setIsMenuOpen(false)}
-                className={`font-heading text-2xl font-semibold py-3 px-4 rounded-xl transition-colors ${
-                  isActiveRoute(link.href)
-                    ? "text-brand-400 bg-brand-500/10"
-                    : "text-ink-200 hover:text-white hover:bg-ink-800/50"
-                }`}
+                className="flex w-full items-center justify-center rounded-full bg-gradient-to-r from-brand-500 to-indigo-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/25 transition-transform hover:scale-[1.02]"
               >
-                {link.label}
+                Contact Me
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              onClick={() => setIsMenuOpen(false)}
-              className="mt-6 inline-flex w-fit rounded-full bg-gradient-to-r from-brand-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white"
-            >
-              Contact
-            </Link>
-          </nav>
+            </div>
+          </div>
         </div>
-      )}
+      </div>
     </>
   );
 }
