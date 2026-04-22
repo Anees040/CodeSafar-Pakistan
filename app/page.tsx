@@ -19,15 +19,13 @@ import { getAbsoluteUrl, siteConfig } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Home",
-  description:
-    "Practical tutorials, honest advice, and real resources for Pakistani students learning programming.",
+  description: siteConfig.description,
   alternates: {
     canonical: getAbsoluteUrl("/"),
   },
   openGraph: {
     title: `${siteConfig.name} | Home`,
-    description:
-      "Practical tutorials, honest advice, and real resources for Pakistani students learning programming.",
+    description: siteConfig.description,
     url: getAbsoluteUrl("/"),
     type: "website",
     images: [
