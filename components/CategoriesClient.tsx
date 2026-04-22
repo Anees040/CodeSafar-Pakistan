@@ -71,20 +71,18 @@ export default function CategoriesClient({ posts, categoryCounts }: CategoriesCl
                   key={tab.slug}
                   type="button"
                   onClick={() => handleFilter(tab.slug)}
-                  className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 border ${
-                    isActive
+                  className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 border ${isActive
                       ? "bg-purple-600 text-white border-purple-600 shadow-lg shadow-purple-500/20"
                       : "bg-white border-slate-200 text-slate-600 hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-purple-500/50 dark:hover:text-purple-300 dark:hover:bg-zinc-700/80"
-                  }`}
+                    }`}
                 >
                   <span>{tab.icon}</span>
                   <span className="whitespace-nowrap">{tab.label}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                      isActive
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${isActive
                         ? "bg-purple-500 text-white"
                         : "bg-slate-100 text-slate-500 dark:bg-zinc-700 dark:text-zinc-400"
-                    }`}
+                      }`}
                   >
                     {count}
                   </span>
