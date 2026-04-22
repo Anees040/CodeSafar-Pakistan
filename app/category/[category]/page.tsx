@@ -73,31 +73,26 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <>
-      {/* Header */}
-      <section className="relative overflow-hidden py-16 hero-light dark:!bg-ink-950">
-        <div className="pointer-events-none absolute -top-20 right-0 h-[400px] w-[400px] rounded-full bg-brand-500/10 blur-3xl" />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px)",
-            backgroundSize: "50px 50px",
-          }}
-        />
+      {/* ═══ HERO ═══ */}
+      <section className="relative overflow-hidden bg-slate-50 dark:bg-zinc-950 py-20 px-4 border-b border-slate-200 dark:border-zinc-800">
+        {/* Subtle decorative elements */}
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-purple-500/5 via-transparent to-transparent dark:from-purple-500/10" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-400">
+        <div className="relative z-10 mx-auto max-w-7xl text-center px-6">
+          <p className="text-sm font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">
             Category
           </p>
-          <h1 className="mt-3 font-heading text-4xl font-bold text-[var(--text-primary)] dark:text-white md:text-5xl">
+          <h1 className="mt-4 font-heading text-4xl font-bold text-slate-900 dark:text-white md:text-5xl">
             {categoryMeta.name}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-[var(--text-muted)]">
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-slate-500 dark:text-zinc-400">
             {categoryMeta.description}
           </p>
-          <p className="mt-4 text-sm font-medium text-[var(--text-subtle)]">
-            {posts.length} post{posts.length === 1 ? "" : "s"} found
-          </p>
+          <div className="mt-6 inline-flex items-center justify-center rounded-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 px-4 py-1.5 shadow-sm">
+            <span className="text-sm font-semibold text-slate-600 dark:text-zinc-400">
+              {posts.length} article{posts.length === 1 ? "" : "s"} found
+            </span>
+          </div>
         </div>
       </section>
 
