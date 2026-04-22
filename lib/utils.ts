@@ -8,7 +8,7 @@ export const siteConfig = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? "CodeSafar Pakistan",
   tagline: "Helping Pakistani Students Build Tech Careers",
   description:
-    "Practical tutorials, freelancing advice, and career roadmaps for Pakistani students learning programming.",
+    "Practical programming tutorials, freelancing guides, and career advice for Pakistani students learning to code and build tech careers.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? FALLBACK_SITE_URL).replace(/\/$/, ""),
 };
 
