@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>http://localhost:3000/icon.svg</loc><lastmod>2026-04-20T08:10:24.881Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/rss</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/robots.txt</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/about</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/sitemap.xml</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/category/web-development</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/category/freelancing</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/category/career-guide</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/category/tools-resources</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/contact</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/categories</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/start-here</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/blog</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/blog/how-i-would-start-learning-to-code-in-2026</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>http://localhost:3000/blog/what-is-nodejs-explained-for-beginners</loc><lastmod>2026-04-20T08:10:24.882Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/icon.svg</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/about</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/robots.txt</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/blog</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/rss</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/categories</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/category/web-development</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/category/freelancing</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/category/career-guide</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/category/tools-resources</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/contact</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/start-here</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/sitemap.xml</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/blog/how-i-would-start-learning-to-code-in-2026</loc><lastmod>2026-04-22T08:48:38.778Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>http://localhost:3000/blog/what-is-nodejs-explained-for-beginners</loc><lastmod>2026-04-22T08:48:38.779Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
