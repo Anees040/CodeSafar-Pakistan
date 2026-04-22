@@ -98,7 +98,7 @@ export default function Footer() {
 
       <div className="relative z-10 border-t border-slate-200 dark:border-zinc-800">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 md:flex-row">
-          <p className="text-slate-400 dark:text-zinc-500 text-sm">
+          <p className="text-slate-400 dark:text-zinc-500 text-sm" suppressHydrationWarning>
             © {year} {siteConfig.name}. All rights reserved.
           </p>
           <p className="text-slate-400 dark:text-zinc-500 text-sm">Crafted with ☕ and late nights in Pakistan 🇵🇰</p>
