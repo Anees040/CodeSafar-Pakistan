@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import BlogListingClient from "@/components/BlogListingClient";
 import { getAllPosts } from "@/lib/posts";
@@ -43,7 +44,9 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-zinc-950">
       <div className="mx-auto max-w-7xl px-6 py-16">
-        <BlogListingClient posts={allPosts} />
+        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center"><div className="h-8 w-8 animate-spin rounded-full border-4 border-purple-200 border-t-purple-600"></div></div>}>
+          <BlogListingClient posts={allPosts} />
+        </Suspense>
       </div>
     </div>
   );
