@@ -129,11 +129,11 @@ export default function AboutPage() {
           </p>
 
           <p className="mt-2 text-sm text-stone-500 dark:text-zinc-500">
-            📍 Pakistan
+            📍 Rawalpindi, Pakistan
           </p>
 
           <p className="mx-auto mt-6 max-w-2xl text-stone-600 dark:text-zinc-400 leading-relaxed">
-            I built this blog for Pakistani students who want practical direction,
+            I am currently pursuing a BS in Software Engineering at COMSATS University. I built this platform for Pakistani students who want practical direction,
             not random motivation. You will find honest roadmaps, beginner-friendly
             tutorials, and freelancing advice that fits our local realities.
           </p>
