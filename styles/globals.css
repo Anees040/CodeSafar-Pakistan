@@ -65,13 +65,16 @@ body {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #a855f7;
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #9333ea;
 }
@@ -81,6 +84,7 @@ body {
   background: rgba(168, 85, 247, 0.2);
   color: #7e22ce;
 }
+
 .dark ::selection {
   background: rgba(168, 85, 247, 0.3);
   color: #e9d5ff;
@@ -88,6 +92,7 @@ body {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -95,6 +100,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
   html {
     scroll-behavior: auto;
   }
@@ -150,10 +156,8 @@ body {
   }
 
   .bg-grid-pattern {
-    background-image: linear-gradient(
-        rgba(168, 85, 247, 0.05) 1px,
-        transparent 1px
-      ),
+    background-image: linear-gradient(rgba(168, 85, 247, 0.05) 1px,
+        transparent 1px),
       linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
     background-size: 50px 50px;
   }
@@ -201,6 +205,7 @@ body {
 .noise-texture {
   position: relative;
 }
+
 .noise-texture::before {
   content: "";
   position: absolute;
@@ -214,12 +219,10 @@ body {
 
 /* Shimmer loading effect */
 .shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(168, 85, 247, 0) 0%,
-    rgba(168, 85, 247, 0.15) 50%,
-    rgba(168, 85, 247, 0) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(168, 85, 247, 0) 0%,
+      rgba(168, 85, 247, 0.15) 50%,
+      rgba(168, 85, 247, 0) 100%);
   background-size: 200% auto;
   animation: shimmer 2s linear infinite;
 }
@@ -230,22 +233,41 @@ body {
   transform: translateY(30px);
   transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 .revealed {
   opacity: 1;
   transform: translateY(0);
 }
 
 /* Staggered children animation */
-.stagger-children > * {
+.stagger-children>* {
   opacity: 0;
   animation: fadeInUp 0.6s ease forwards;
 }
-.stagger-children > *:nth-child(1) { animation-delay: 0.0s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
-.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
-.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+
+.stagger-children>*:nth-child(1) {
+  animation-delay: 0.0s;
+}
+
+.stagger-children>*:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stagger-children>*:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.stagger-children>*:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.stagger-children>*:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.stagger-children>*:nth-child(6) {
+  animation-delay: 0.3s;
+}
 
 /* Skeleton loading */
 .skeleton {
@@ -253,37 +275,99 @@ body {
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
+
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%      { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
+
 @keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
 }
+
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(168,85,247,0.2); }
-  50%      { box-shadow: 0 0 40px rgba(168,85,247,0.4); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+  }
 }
+
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-20px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
+
 @keyframes skeleton-pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.4; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
 }
+
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25%      { transform: translateX(-8px); }
-  75%      { transform: translateX(8px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-8px);
+  }
+
+  75% {
+    transform: translateX(8px);
+  }
 }
 
 /* ═══ PROSE STYLING ═══ */
