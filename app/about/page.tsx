@@ -254,13 +254,13 @@ export default function AboutPage() {
       </div>
 
       {/* ═══ CTA ═══ */}
-      <section className="relative overflow-hidden bg-stone-900 py-16 dark:bg-zinc-950">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-500/10 to-indigo-500/10" />
+      <section className="relative overflow-hidden bg-slate-50 dark:bg-zinc-950 py-16 border-t border-slate-200 dark:border-zinc-800">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-500/5 to-indigo-500/5" />
         <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
           <h2 className="font-heading text-3xl font-bold">
             <span className="gradient-text">Want to work with me?</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-stone-400 dark:text-zinc-400">
+          <p className="mx-auto mt-4 max-w-xl text-slate-600 dark:text-zinc-400">
             I am available for mentorship, workshops, and student-focused
             training sessions.
           </p>
