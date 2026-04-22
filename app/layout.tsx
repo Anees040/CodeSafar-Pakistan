@@ -85,6 +85,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${poppins.variable} min-h-screen bg-[var(--bg-primary)] font-body text-[var(--text-primary)] antialiased`}
+        suppressHydrationWarning
       >
         <Script id="theme-init" strategy="beforeInteractive">{`
           (function () {
