@@ -63,7 +63,7 @@ readTime: "8 min read"
 ---
 ```
 
-## Categories
+## Categorie
 
 Supported category slugs:
 
